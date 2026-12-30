@@ -1,0 +1,10 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+<shortcut android:shortcutId="ADD" android:shortcutShortLabel="@string/add" android:icon="@mipmap/ic_launcher">
+<intent android:action="com.spendwise.app.ADD" android:targetPackage="com.spendwise.app" android:targetClass="com.spendwise.app.MainActivity" />
+</shortcut>
+<shortcut android:shortcutId="BUY" android:shortcutShortLabel="@string/buy" android:icon="@mipmap/ic_launcher">
+<intent android:action="com.spendwise.app.BUY" android:targetPackage="com.spendwise.app" android:targetClass="com.spendwise.app.MainActivity" />
+</shortcut>
+<shortcut android:shortcutId="PLAN" android:shortcutShortLabel="@string/plan" android:icon="@mipmap/ic_launcher">
+<intent android:action="com.spendwise.app.PLAN" android:targetPackage="com.spendwise.app" android:targetClass="com.spendwise.app.MainActivity" />
+</shortcut></shortcuts>

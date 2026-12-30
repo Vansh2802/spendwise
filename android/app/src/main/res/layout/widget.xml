@@ -1,0 +1,1 @@
+<Button xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/quick_add" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@string/add" android:textColor="#121214" android:backgroundTint="#C9F79B" android:textAllCaps="false"/>
