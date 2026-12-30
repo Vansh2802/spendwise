@@ -2,6 +2,16 @@
 
 ## Publishing a signed update
 
+From the pushed main commit, build the signed release below with a higher version code and a new stable version name. With GitHub CLI authenticated and the SDK environment configured, run this from the repository root.
+
+```powershell
+.\scripts\Publish-Android.ps1 -Publish
+```
+
+Omit `-Publish` for an offline check. Pass `-Apk PATH` to use a different signed APK. The command checks the signer, package and build type, reads the version from the APK and includes it as `SpendWise.apk` before the release goes live. It checks the published checksum. No README or QR edits are required.
+
+### Publishing through the GitHub website
+
 Attach one signed universal APK to the GitHub release draft before publishing it as the latest stable release. Use `SpendWise.apk` for an immediately available download, or keep a versioned APK name. The [release workflow](.github/workflows/android-download.yml) verifies the package ID, release flag and public signing certificate fingerprint, then adds a byte-for-byte copy named `SpendWise.apk` if needed. The private signing key stays local.
 
 The README button and QR use [GitHub’s latest release download](https://github.com/Vansh2802/spendwise/releases/latest/download/SpendWise.apk). Prereleases are skipped. If the upload was late, run **Actions → Publish Android download → Run workflow** after attaching the signed APK to the latest release. For immutable releases or releases created by another workflow using the default GitHub token, attach the verified APK as `SpendWise.apk` before publication.
