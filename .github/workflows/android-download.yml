@@ -1,0 +1,51 @@
+name: Publish Android download
+
+on:
+  release:
+    types: [published, released]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-download-${{ github.event.release.id || 'latest' }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Verify the signed release and provide the stable APK filename
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_ID: ${{ github.event.release.id }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          release=$(gh api "$repo/releases/${RELEASE_ID:-latest}")
+          jq -e '.draft == false and .prerelease == false' <<<"$release" >/dev/null
+          tag=$(jq -r .tag_name <<<"$release")
+          [[ "$tag" != -* ]]
+          asset=$(jq -er '
+            [.assets[] | select(.state == "uploaded" and (.name | endswith(".apk")))] |
+            if any(.name == "SpendWise.apk") then first(.[] | select(.name == "SpendWise.apk"))
+            elif length == 1 then .[0]
+            else error("Attach one signed universal APK before publishing the release") end
+          ' <<<"$release")
+          id=$(jq -r .id <<<"$asset")
+          gh api -H 'Accept: application/octet-stream' "$repo/releases/assets/$id" > SpendWise.apk
+          tools=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          test -x "$tools"
+          certs=$("$tools" verify --print-certs SpendWise.apk)
+          grep -Fxq 'Signer #1 certificate SHA-256 digest: d06c8aace19bc13d97e5bbf42284fc518d14293450e41c6f4f59c73b079f9dfa' <<<"$certs"
+          info=$("$(dirname "$tools")/aapt" dump badging SpendWise.apk)
+          grep -q "^package: name='com\.spendwise\.app' " <<<"$info"
+          if grep -q '^application-debuggable' <<<"$info"; then exit 1; fi
+          if [[ $(jq -r .name <<<"$asset") != SpendWise.apk ]]; then
+            gh release upload "$tag" SpendWise.apk --repo "$GITHUB_REPOSITORY"
+          fi
+          sha256sum SpendWise.apk
