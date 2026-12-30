@@ -1,5 +1,11 @@
 # SpendWise on Android
 
+## Publishing a signed update
+
+Attach one signed universal APK to the GitHub release draft before publishing it as the latest stable release. Use `SpendWise.apk` for an immediately available download, or keep a versioned APK name. The [release workflow](.github/workflows/android-download.yml) verifies the package ID, release flag and public signing certificate fingerprint, then adds a byte-for-byte copy named `SpendWise.apk` if needed. The private signing key stays local.
+
+The README button and QR use [GitHub’s latest release download](https://github.com/Vansh2802/spendwise/releases/latest/download/SpendWise.apk). Prereleases are skipped. If the upload was late, run **Actions → Publish Android download → Run workflow** after attaching the signed APK to the latest release. For immutable releases or releases created by another workflow using the default GitHub token, attach the verified APK as `SpendWise.apk` before publication.
+
 The application ID is `com.spendwise.app`. Minimum API 24, compile and target API 36. Supported ABIs are arm64-v8a, armeabi-v7a and x86_64. Use an up-to-date Android System WebView. The first build downloads dependencies. The installed app includes its own assets.
 
 ## Windows setup

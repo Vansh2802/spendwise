@@ -3,11 +3,11 @@
 **Your money. Your rules.** Plan a month, record everyday spending and see how a purchase would affect your savings. SpendWise runs locally on Android and as an installable web app. No account, subscription or banking connection is required.
 
 <p align="center">
-  <a href="https://github.com/Vansh2802/spendwise/releases/download/v1.0.1/SpendWise-1.0.1-release.apk"><img src="docs/images/download-android.svg" width="268" alt="Download SpendWise v1.0.1 APK for Android"></a><br>
-  <a href="https://github.com/Vansh2802/spendwise/releases/tag/v1.0.1">v1.0.1 release notes</a> · Android 7.0+ · 7.2 MiB
+  <a href="https://github.com/Vansh2802/spendwise/releases/latest/download/SpendWise.apk"><img src="docs/images/download-android.svg" width="268" alt="Download the latest signed SpendWise APK for Android"></a><br>
+  <a href="https://github.com/Vansh2802/spendwise/releases/latest">Latest release notes</a> · Android 7.0+
 </p>
 <p align="center">
-  <a href="https://github.com/Vansh2802/spendwise/releases/download/v1.0.1/SpendWise-1.0.1-release.apk"><img src="docs/images/SpendWise-1.0.1-QR.png" width="228" height="228" alt="Scan to download the signed SpendWise v1.0.1 APK"></a><br>
+  <a href="https://github.com/Vansh2802/spendwise/releases/latest/download/SpendWise.apk"><img src="docs/images/SpendWise-latest-QR.png" width="212" height="212" alt="Scan to download the latest signed SpendWise APK"></a><br>
   Tap the button on your phone or scan the code with your Android camera.
 </p>
 
